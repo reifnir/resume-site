@@ -3,6 +3,7 @@ image: microsoft/azure-cli:latest
 stages:
 - build
 
+# Required in order for a shared runner to have access to a Docker daemon
 services:
 - docker:18.09.7-dind
 
@@ -10,14 +11,6 @@ build:
   stage: build
   variables:
     DOCKER_HOST: tcp://docker:2375
+    TAG_VERSION: "1.0.$CI_PIPELINE_IID"
   script:
-  - apk add docker-cli
-  - az login --service-principal -u "$ARM_CLIENT_ID" -p "$ARM_CLIENT_SECRET" --tenant "$ARM_TENANT_ID"
-  - docker info
-  # - docker login registry.gitlab.com -u gitlab-ci-token -p $CI_BUILD_TOKEN
-  # - docker build -t registry.gitlab.com/jim.andreasen/resume-site .
-  # - docker push registry.gitlab.com/jim.andreasen/resume-site
-
-
-
-
+  - ./scripts/build.sh
