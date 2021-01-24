@@ -6,6 +6,8 @@ stages:
 build:
   stage: build
   script:
+  - apk add docker-cli
+  - az login --service-principal -u "$ARM_CLIENT_ID" -p "$ARM_CLIENT_SECRET" --tenant "$ARM_TENANT_ID"
   - docker info
   # - docker login registry.gitlab.com -u gitlab-ci-token -p $CI_BUILD_TOKEN
   # - docker build -t registry.gitlab.com/jim.andreasen/resume-site .
