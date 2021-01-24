@@ -18,5 +18,6 @@ build:
 
 deploy:
   stage: deploy
+  resource_group: aci
   script:
   - export
