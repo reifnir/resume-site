@@ -12,7 +12,7 @@ az acr login --name "$REGISTRY_NAME"
 FULL_IMAGE_NAME="$REGISTRY_NAME.azurecr.io/$CI_PROJECT_NAME"
 
 echo "Building image: '$FULL_IMAGE_NAME' with tag: '$TAG_VERSION'"
-docker build -t "$FULL_IMAGE_NAME:$TAG_VERSION"
+docker build -t "$FULL_IMAGE_NAME:$TAG_VERSION" .
 
 echo "Tagging with 'latest'..."
 docker tag "$FULL_IMAGE_NAME:$TAG_VERSION" "$FULL_IMAGE_NAME:latest"
