@@ -4,6 +4,18 @@ stages:
 - build
 - deploy
 
+variables:
+  STATE_NAME: resume-site
+  TF_HTTP_ADDRESS: $CI_API_V4_URL/projects/$CI_PROJECT_ID/terraform/state/$STATE_NAME
+  TF_HTTP_LOCK_ADDRESS: $TF_HTTP_ADDRESS/lock
+  TF_HTTP_UNLOCK_ADDRESS: $TF_HTTP_ADDRESS/lock
+  TF_HTTP_LOCK_METHOD: POST
+  TF_HTTP_UNLOCK_METHOD: DELETE
+  TF_HTTP_USERNAME: $GITLAB_USER_LOGIN
+  TF_HTTP_PASSWORD: CI_JOB_TOKEN
+  TF_DIR: $CI_PROJECT_DIR/terraform
+
+
 # Required in order for a shared runner to have access to a Docker daemon
 services:
 - docker:18.09.7-dind
@@ -19,5 +31,10 @@ build:
 deploy:
   stage: deploy
   resource_group: aci
+  variables:
+    TF_VAR_azure_subscription: $AZURE_SUBSCRIPTION_PRO
   script:
-  - export
+  - set -ex
+  - cd $TF_DIR
+  - terraform init
+  - terraform validate
