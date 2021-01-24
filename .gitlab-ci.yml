@@ -3,6 +3,9 @@ image: microsoft/azure-cli:latest
 stages:
 - build
 
+services:
+- docker:18.09.7-dind
+
 build:
   stage: build
   variables:
