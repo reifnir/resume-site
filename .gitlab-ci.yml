@@ -37,7 +37,7 @@ deploy:
     TF_ADDRESS: $TF_HTTP_ADDRESS
   script:
   - set -ex
-  - ./scripts/install-alpine-terraform.sh
+  # - ./scripts/install-alpine-terraform.sh
   - cd $TF_DIR
   - export
   - gitlab-terraform init
