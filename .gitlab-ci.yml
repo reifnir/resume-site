@@ -37,5 +37,6 @@ deploy:
   - set -ex
   - ./scripts/install-alpine-terraform.sh
   - cd $TF_DIR
+  - export
   - terraform init
   - terraform validate
