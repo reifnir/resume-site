@@ -35,6 +35,7 @@ deploy:
     TF_VAR_azure_subscription: $AZURE_SUBSCRIPTION_PRO
   script:
   - set -ex
+  - ./scripts/install-alpine-terraform.sh
   - cd $TF_DIR
   - terraform init
   - terraform validate
