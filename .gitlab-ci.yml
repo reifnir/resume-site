@@ -10,8 +10,8 @@ variables:
   TF_HTTP_UNLOCK_ADDRESS: $CI_API_V4_URL/projects/$CI_PROJECT_ID/terraform/state/resume-site/lock
   TF_HTTP_LOCK_METHOD: POST
   TF_HTTP_UNLOCK_METHOD: DELETE
-  # TF_HTTP_USERNAME: $GITLAB_USER_LOGIN
-  # TF_HTTP_PASSWORD: $CI_JOB_TOKEN
+  TF_HTTP_USERNAME: $GITLAB_USER_LOGIN
+  TF_HTTP_PASSWORD: $CI_JOB_TOKEN
   TF_DIR: $CI_PROJECT_DIR/terraform
 
 
@@ -29,11 +29,11 @@ build:
 
 deploy:
   stage: deploy
-  image: registry.gitlab.com/gitlab-org/terraform-images/stable:latest
+  # image: registry.gitlab.com/gitlab-org/terraform-images/stable:latest
   resource_group: aci
-  variables:
-    TF_VAR_azure_subscription: $AZURE_SUBSCRIPTION_PRO
-    TF_ADDRESS: $TF_HTTP_ADDRESS
+  # variables:
+  #   TF_VAR_azure_subscription: $AZURE_SUBSCRIPTION_PRO
+  #   TF_ADDRESS: $TF_HTTP_ADDRESS
   script:
   - set -ex
   # - ./scripts/install-alpine-terraform.sh
