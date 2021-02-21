@@ -12,8 +12,6 @@ variables:
   TF_HTTP_UNLOCK_METHOD: DELETE
   TF_HTTP_USERNAME: gitlab-ci-token # $GITLAB_USER_LOGIN
   TF_HTTP_PASSWORD: $CI_JOB_TOKEN
-  TF_DIR: $CI_PROJECT_DIR/terraform
-
 
 # Required in order for a shared runner to have access to a Docker daemon
 services:
@@ -35,7 +33,4 @@ deploy:
   script:
   - set -ex
   - ./scripts/install-alpine-terraform.sh
-  - cd $TF_DIR
-  - export
-  - terraform init
-  - terraform validate
+  - ./scripts/deploy-aci.sh
