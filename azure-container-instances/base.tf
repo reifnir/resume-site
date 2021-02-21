@@ -10,8 +10,8 @@ terraform {
 }
 
 provider "azurerm" {
-  alias           = "acr"
-  subscription_id = var.azure_subscription_acr
+  alias           = "core"
+  subscription_id = var.azure_subscription_core
   features {}
 }
 

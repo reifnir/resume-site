@@ -29,8 +29,10 @@ deploy:
   stage: deploy
   resource_group: aci
   variables:
+    TF_VAR_azure_subscription_core: $AZURE_SUBSCRIPTION_PRO
     TF_VAR_azure_subscription: $AZURE_SUBSCRIPTION_ENTERPRISE_1
     TF_VAR_azure_container_registry_id: $AZURE_CONTAINER_REGISTRY_ID
+    TF_VAR_azure_dns_zone_id: $AZURE_DNS_ZONE_ID_REIFNIR_COM
   script:
   - set -ex
   - ./scripts/install-alpine-terraform.sh
