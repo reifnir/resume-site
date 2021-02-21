@@ -8,8 +8,8 @@ resource "azuread_service_principal" "aci_sp" {
 }
 
 resource "azurerm_user_assigned_identity" "aci_sp" {
-  resource_group_name = data.azurerm_resource_group.acr.name
-  location            = data.azurerm_resource_group.acr.location
+  resource_group_name = azurerm_resource_group.resume.name
+  location            = azurerm_resource_group.resume.location
 
   name = "resume-site"
   tags = local.tags

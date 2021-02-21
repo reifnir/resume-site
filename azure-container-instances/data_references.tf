@@ -5,10 +5,12 @@ locals {
 }
 
 data "azurerm_resource_group" "acr" {
-  name = local.acr_resource_group_name
+  provider = azurerm.acr
+  name     = local.acr_resource_group_name
 }
 
 data "azurerm_container_registry" "reifnir" {
+  provider            = azurerm.acr
   name                = local.acr_name
   resource_group_name = data.azurerm_resource_group.acr.name
 }

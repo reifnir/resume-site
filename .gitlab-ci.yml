@@ -29,6 +29,7 @@ deploy:
   stage: deploy
   resource_group: aci
   variables:
+    TF_VAR_azure_subscription: $AZURE_SUBSCRIPTION_ENTERPRISE_1
     TF_VAR_azure_container_registry_id: $AZURE_CONTAINER_REGISTRY_ID
   script:
   - set -ex

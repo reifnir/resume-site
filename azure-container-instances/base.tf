@@ -10,6 +10,12 @@ terraform {
 }
 
 provider "azurerm" {
+  alias           = "acr"
+  subscription_id = var.azure_subscription_acr
+  features {}
+}
+
+provider "azurerm" {
   subscription_id = var.azure_subscription
   features {}
 }
@@ -19,6 +25,7 @@ provider "azurerm" {
 # }
 
 locals {
+  dns_name = "resume"
   tags = {
     "ManagedBy" = "terraform"
   }

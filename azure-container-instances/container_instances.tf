@@ -1,7 +1,7 @@
 resource "azurerm_container_group" "resume_site" {
   name                = "resume-site"
-  location            = data.azurerm_resource_group.acr.location
-  resource_group_name = data.azurerm_resource_group.acr.name
+  location            = azurerm_resource_group.resume.location
+  resource_group_name = azurerm_resource_group.resume.name
   ip_address_type     = "public"
   dns_name_label      = "resume"
   os_type             = "Linux"
