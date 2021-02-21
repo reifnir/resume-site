@@ -4,11 +4,10 @@
         "LastName": "Andreasen",
         "Email": "jim.andreasen@reifnir.com",
         "Address": {
-            "Address1": "1201 N 3rd St",
-            "Address2": "Box 229",
-            "City": "Philadelphia",
-            "State": "PA",
-            "ZipCode": "19122"
+            "Address1": "8105 Marshall Ave",
+            "City": "Margate City",
+            "State": "NJ",
+            "ZipCode": "08402"
         },
         "Web": "reifnir.com"
     },
