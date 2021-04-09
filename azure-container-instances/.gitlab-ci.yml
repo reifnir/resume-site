@@ -1,0 +1,26 @@
+image: microsoft/azure-cli:latest
+
+stages:
+- deploy
+
+variables:
+  TF_HTTP_ADDRESS:        $CI_API_V4_URL/projects/$CI_PROJECT_ID/terraform/state/resume-site
+  TF_HTTP_LOCK_ADDRESS:   $CI_API_V4_URL/projects/$CI_PROJECT_ID/terraform/state/resume-site/lock
+  TF_HTTP_UNLOCK_ADDRESS: $CI_API_V4_URL/projects/$CI_PROJECT_ID/terraform/state/resume-site/lock
+  TF_HTTP_LOCK_METHOD: POST
+  TF_HTTP_UNLOCK_METHOD: DELETE
+  TF_HTTP_USERNAME: gitlab-ci-token # $GITLAB_USER_LOGIN
+  TF_HTTP_PASSWORD: $CI_JOB_TOKEN
+
+deploy:
+  stage: deploy
+  resource_group: aci
+  variables:
+    TF_VAR_azure_subscription: $AZURE_SUBSCRIPTION_ENTERPRISE_1
+    TF_VAR_azure_container_registry_id: $AZURE_CONTAINER_REGISTRY_ID
+    TF_VAR_azure_dns_zone_id: $AZURE_DNS_ZONE_ID_REIFNIR_COM
+    
+  script:
+  - set -ex
+  - ./scripts/install-alpine-terraform.sh "$0.15.0-rc2"
+  - ./scripts/deploy-aci.sh
