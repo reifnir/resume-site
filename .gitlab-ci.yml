@@ -29,7 +29,7 @@ deploy:
 
   script:
   - set -ex
-  - apk add bash curl unzip jq
+  - apk add bash curl unzip jq git
   - ./scripts/install-alpine-terraform.sh "0.15.0-rc2"
   - terraform --version
   - dotnet --version
