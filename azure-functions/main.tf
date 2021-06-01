@@ -4,11 +4,6 @@ terraform {
   }
   required_version = "~> 0.15"
   required_providers {
-    azurerm = {
-      # Only testing with azurerm provider 2, need to test before being used in 3
-      version = "~> 2"
-    }
-
     acme = {
       source = "vancluever/acme"
     }
@@ -20,17 +15,9 @@ provider "azurerm" {
 }
 
 locals {
-  # Hostname is the part of the DNS record that comes before the domain and TLD. See: https://techterms.com/definition/fqdn
-  #   Ex: hostname.mydomain.com       -> hostname = 'hostname'
-  #   Ex: other.hostname.mydomain.com -> hostname = 'other.hostname'
-  # We want to host our static site at 'some-custom-dns-0000.somedomain.com'
-  dns_hostname                 = "resume"
-  full_custom_domain_name      = "resume.reifnir.com"
   dns_zone_subscription_id     = split("/", var.azure_dns_zone_id)[2]
   dns_zone_name                = split("/", var.azure_dns_zone_id)[8]
   dns_zone_resource_group_name = split("/", var.azure_dns_zone_id)[4]
-
-  azure_function_name = "resume-without-app-insights"
 
   tags = {
     "Application" = "Hopefully, the cheapest, easiest hosting I've done so far"
@@ -39,12 +26,20 @@ locals {
 }
 
 # Magic up the static site...
-module "simple_example_static_site" {
-  source  = "reifnir/azure-functions-static-site/azurerm"
-  version = "1.0.0"
-
-  name                     = local.azure_function_name
+module "resume_static_site" {
+  source                   = "reifnir/static-site/azurerm"
+  name                     = "reifnir-resume"
   static_content_directory = "${path.root}/../content"
-  enable_app_insights      = false
-  tags                     = local.tags
+
+  custom_dns = {
+    # @ is interpreted as a naked domain. Ex: decomposingsoftware.com
+    hostnames                  = ["@", "www", "resume"]
+    dns_provider               = "azure"
+    dns_zone_id                = "/subscriptions/8df18e1b-269a-426f-a321-ca437966c787/resourceGroups/rg-dns-zones/providers/Microsoft.Network/dnszones/reifnir.com"
+    lets_encrypt_contact_email = "jim.andreasen@reifnir.com"
+    azure_client_id            = var.azure_client_id
+    azure_client_secret        = var.azure_client_secret
+  }
+
+  tags = local.tags
 }
