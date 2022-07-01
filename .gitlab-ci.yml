@@ -23,6 +23,7 @@ variables:
   resource_group: az-fn
   image:
     name: hashicorp/terraform:latest
+    entrypoint: [""]
   variables:
 
 
