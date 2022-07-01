@@ -13,5 +13,5 @@ variable "azure_dns_zone_id" {
 }
 
 variable "lets_encrypt_contact_email" {
-  description = "value"
+  description = "Who should be emailed when the cert is close to expiring?"
 }
