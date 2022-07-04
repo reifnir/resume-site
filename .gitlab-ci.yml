@@ -1,7 +1,7 @@
 stages:
+- destroy
 - plan
 - deploy
-- destroy
 
 variables:
   # Terraform azurerm provider hint (az CLI needs to be installed if all 4 ARM_ env variables aren't set)
@@ -27,6 +27,13 @@ variables:
   - terraform -chdir="$TF_DIR" init
   - terraform -chdir="$TF_DIR" validate
 
+destroy:
+  extends: .terraform
+  stage: destroy
+  when: manual
+  script:
+  - terraform -chdir="$TF_DIR" destroy -auto-approve
+
 plan:
   extends: .terraform
   stage: plan
@@ -41,11 +48,3 @@ deploy:
   stage: deploy
   script:
   - terraform -chdir="$TF_DIR" apply planfile
-
-destroy:
-  extends: .terraform
-  stage: destroy
-  when: manual
-  allow_failure: true
-  script:
-  - terraform -chdir="$TF_DIR" destroy -auto-approve
