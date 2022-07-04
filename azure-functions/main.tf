@@ -26,16 +26,34 @@ locals {
 }
 
 # Magic up the static site...
-module "resume_static_site" {
+module "resume_andreasen_dev" {
   source                   = "reifnir/static-site/azurerm"
   name                     = "reifnir-resume"
   static_content_directory = "${path.root}/../content"
 
   custom_dns = {
-    # @ is interpreted as a naked domain. Ex: decomposingsoftware.com
+    # @ is interpreted as a naked domain. Ex: example.com
     hostnames                  = ["@", "www", "resume"]
     dns_provider               = "azure"
-    dns_zone_id                = "/subscriptions/8df18e1b-269a-426f-a321-ca437966c787/resourceGroups/rg-dns-zones/providers/Microsoft.Network/dnszones/reifnir.com"
+    dns_zone_id                = var.azure_dns_zone_id
+    lets_encrypt_contact_email = var.lets_encrypt_contact_email
+    azure_client_id            = var.azure_client_id
+    azure_client_secret        = var.azure_client_secret
+  }
+
+  tags = local.tags
+}
+
+module "resume_reifnir_com" {
+  source                   = "reifnir/static-site/azurerm"
+  name                     = "reifnir-resume"
+  static_content_directory = "${path.root}/../content"
+
+  custom_dns = {
+    # @ is interpreted as a naked domain. Ex: example.com
+    hostnames                  = ["@", "www", "resume"]
+    dns_provider               = "azure"
+    dns_zone_id                = var.old_azure_dns_zone_id
     lets_encrypt_contact_email = var.lets_encrypt_contact_email
     azure_client_id            = var.azure_client_id
     azure_client_secret        = var.azure_client_secret
