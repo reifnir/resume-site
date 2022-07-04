@@ -1,37 +1,50 @@
-image: mcr.microsoft.com/dotnet/sdk:3.1-alpine
-
 stages:
+- destroy
+- plan
 - deploy
 
 variables:
-  TF_HTTP_ADDRESS:        $CI_API_V4_URL/projects/$CI_PROJECT_ID/terraform/state/resume-site
-  TF_HTTP_LOCK_ADDRESS:   $CI_API_V4_URL/projects/$CI_PROJECT_ID/terraform/state/resume-site/lock
-  TF_HTTP_UNLOCK_ADDRESS: $CI_API_V4_URL/projects/$CI_PROJECT_ID/terraform/state/resume-site/lock
-  TF_HTTP_LOCK_METHOD: POST
-  TF_HTTP_UNLOCK_METHOD: DELETE
-  TF_HTTP_USERNAME: gitlab-ci-token # $GITLAB_USER_LOGIN
-  TF_HTTP_PASSWORD: $CI_JOB_TOKEN
+  # Terraform azurerm provider hint (az CLI needs to be installed if all 4 ARM_ env variables aren't set)
+  ARM_SUBSCRIPTION_ID: $AZURE_SUBSCRIPTION_PRO
+
+  # Terraform variable values
+  TF_VAR_azure_client_id: $ARM_CLIENT_ID
+  TF_VAR_azure_client_secret: $ARM_CLIENT_SECRET
+  TF_VAR_azure_subscription_id: $ARM_SUBSCRIPTION_ID
+  TF_VAR_azure_dns_zone_id: $AZURE_DNS_ZONE_ID_ANDREASEN_DEV
+  TF_VAR_old_azure_dns_zone_id: $AZURE_DNS_ZONE_ID_REIFNIR_COM
+  TF_VAR_lets_encrypt_contact_email: $GITLAB_USER_EMAIL
+
+.terraform:
+  resource_group: az-fn
+  image:
+    name: hashicorp/terraform:latest
+    entrypoint: [""]
+  variables:
+    TF_DIR: $CI_PROJECT_DIR/azure-functions
+  before_script:
+  - terraform --version
+  - terraform -chdir="$TF_DIR" init
+  - terraform -chdir="$TF_DIR" validate
+
+destroy:
+  extends: .terraform
+  stage: destroy
+  when: manual
+  script:
+  - terraform -chdir="$TF_DIR" destroy -auto-approve
+
+plan:
+  extends: .terraform
+  stage: plan
+  script:
+  - terraform -chdir="$TF_DIR" plan -out planfile
+  artifacts:
+    paths:
+    - $TF_DIR/planfile
 
 deploy:
+  extends: .terraform
   stage: deploy
-  resource_group: az-fn
-  variables:
-    ARM_SUBSCRIPTION_ID: $AZURE_SUBSCRIPTION_PRO
-    TF_VAR_azure_subscription: $AZURE_SUBSCRIPTION_ENTERPRISE_1
-    TF_VAR_azure_container_registry_id: $AZURE_CONTAINER_REGISTRY_ID
-    TF_VAR_azure_dns_zone_id: $AZURE_DNS_ZONE_ID_REIFNIR_COM
-
-    TF_VAR_azure_client_id: $ARM_CLIENT_ID
-    TF_VAR_azure_client_secret: $ARM_CLIENT_SECRET
-    TF_VAR_azure_tenant_id: $ARM_TENANT_ID
-    TF_VAR_azure_dns_zone_id: $AZURE_DNS_ZONE_ID_REIFNIR_COM
-    TF_VAR_lets_encrypt_contact_email: $GITLAB_USER_EMAIL
-
   script:
-  - set -ex
-  - apk add bash curl unzip jq git
-  - ./scripts/install-alpine-terraform.sh "0.15.0-rc2"
-  - terraform --version
-  - dotnet --version
-  - export
-  - ./scripts/deploy-az-fn.sh
+  - terraform -chdir="$TF_DIR" apply planfile
