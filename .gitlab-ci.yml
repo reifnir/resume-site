@@ -39,7 +39,6 @@ plan:
 deploy:
   extends: .terraform
   stage: deploy
-  when: manual
   script:
   - terraform -chdir="$TF_DIR" apply planfile
 
