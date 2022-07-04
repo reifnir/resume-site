@@ -28,7 +28,7 @@ locals {
 # Magic up the static site...
 module "resume_andreasen_dev" {
   source                   = "reifnir/static-site/azurerm"
-  name                     = "reifnir-resume"
+  name                     = "andreasen-dev-resume"
   static_content_directory = "${path.root}/../content"
 
   custom_dns = {
@@ -46,7 +46,7 @@ module "resume_andreasen_dev" {
 
 module "resume_reifnir_com" {
   source                   = "reifnir/static-site/azurerm"
-  name                     = "reifnir-resume"
+  name                     = "reifnir-com-resume"
   static_content_directory = "${path.root}/../content"
 
   custom_dns = {
