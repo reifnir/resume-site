@@ -1,6 +1,7 @@
 stages:
 - plan
 - deploy
+- destroy
 
 variables:
   # Terraform azurerm provider hint (az CLI needs to be installed if all 4 ARM_ env variables aren't set)
@@ -20,8 +21,6 @@ variables:
     name: hashicorp/terraform:latest
     entrypoint: [""]
   variables:
-
-
     TF_DIR: $CI_PROJECT_DIR/azure-functions
   before_script:
   - terraform --version
@@ -33,7 +32,6 @@ plan:
   stage: plan
   script:
   - terraform -chdir="$TF_DIR" plan -out planfile
-  - ./scripts/deploy-az-fn.sh
   artifacts:
     paths:
     - $TF_DIR/planfile
@@ -44,4 +42,11 @@ deploy:
   when: manual
   script:
   - terraform -chdir="$TF_DIR" apply planfile
-  - ./scripts/deploy-az-fn.sh
+
+destroy:
+  extends: .terraform
+  stage: destroy
+  when: manual
+  allow_failure: true
+  script:
+  - terraform -chdir="$TF_DIR" destroy -auto-approve
