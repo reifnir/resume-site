@@ -19,10 +19,6 @@ provider "azurerm" {
 }
 
 locals {
-  dns_zone_subscription_id     = split("/", var.azure_dns_zone_id)[2]
-  dns_zone_name                = split("/", var.azure_dns_zone_id)[8]
-  dns_zone_resource_group_name = split("/", var.azure_dns_zone_id)[4]
-
   tags = {
     "Application" = "Hopefully, the cheapest, easiest hosting I've done so far"
     "ManagedBy"   = "Terraform"
