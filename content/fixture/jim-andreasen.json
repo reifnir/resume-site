@@ -3,10 +3,10 @@
         "FirstName": "Jim",
         "LastName": "Andreasen",
         "Email": "jim@andreasen.dev",
-        "Web": "andreasen.dev"
+        "Web": "https://andreasen.dev"
     },
     "Skills": {
-        "Tech": [
+        "Technologies": [
             {
                 "Name": "Cloud",
                 "Children": [
@@ -41,7 +41,7 @@
                 "Name": "Distributed Computing",
                 "Children": [
                     {
-                        "Name": "Kubernetes (AWS EKS, Azure AKS, vanilla k8s)",
+                        "Name": "Kubernetes (EKS, AKS, vanilla)",
                         "Url": "https://kubernetes.io"
                     },
                     {
@@ -97,25 +97,25 @@
                         "Url": "https://docs.docker.com/engine/swarm/"
                     },
                     {
-                        "Name": "GitHub Actions",
-                        "Url": "https://github.com/features/actions"
-                    },
-                    {
-                        "Name": "WCF",
-                        "Url": "http://msdn.microsoft.com/en-us/library/ms731082.aspx"
-                    },
-                    {
                         "Name": "Azure Functions",
                         "Url": "https://azure.microsoft.com/en-us/services/functions"
                     },
                     {
                         "Name": "AWS Lambda",
                         "Url": "https://aws.amazon.com/lambda/"
+                    },
+                    {
+                        "Name": "GitHub Actions",
+                        "Url": "https://github.com/features/actions"
+                    },
+                    {
+                        "Name": "WCF",
+                        "Url": "http://msdn.microsoft.com/en-us/library/ms731082.aspx"
                     }
                 ]
             }
         ],
-        "SoftwareDevelopment": [
+        "Methods": [
             {
                 "Name": "Software Architecture Design",
                 "Children": [
