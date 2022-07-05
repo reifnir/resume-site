@@ -139,20 +139,17 @@
 
 
                     $('#content').html(html);
-                    /*.hide()
-                    .html(html)
-                    .show('fast');*/
-                    $('#skillsTitle').hover(
-                        function () {
-                            var $this = $(this); // caching $(this)
-                            $this.data('initialText', $this.text());
-                            $this.text("Buzzwords");
-                        },
-                        function () {
-                            var $this = $(this); // caching $(this)
-                            $this.text($this.data('initialText'));
-                        }
-                    );
+                    // $('#skillsTitle').hover(
+                    //     function () {
+                    //         var $this = $(this); // caching $(this)
+                    //         $this.data('initialText', $this.text());
+                    //         $this.text("Buzzwords");
+                    //     },
+                    //     function () {
+                    //         var $this = $(this); // caching $(this)
+                    //         $this.text($this.data('initialText'));
+                    //     }
+                    // );
 
                 },
                 error: function (data, textStatus, jqXHR) {
