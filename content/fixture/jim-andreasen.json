@@ -2,151 +2,46 @@
     "ContactInfo": {
         "FirstName": "Jim",
         "LastName": "Andreasen",
-        "Email": "jim.andreasen@reifnir.com",
-        "Address": {
-            "Address1": "8105 Marshall Ave",
-            "City": "Margate City",
-            "State": "NJ",
-            "ZipCode": "08402"
-        },
-        "Web": "reifnir.com"
+        "Email": "jim@andreasen.dev",
+        "Web": "https://andreasen.dev"
     },
     "Skills": {
-        "Professional": [
-            {
-                "Name": "Backend and Web Development and Design",
-                "Children": [
-                    {
-                        "Name": "Service Orientation",
-                        "Url": "http://en.wikipedia.org/wiki/Service-oriented_architecture"
-                    },
-                    {
-                        "Name": "Object Orientation",
-                        "Url": "http://en.wikipedia.org/wiki/Object-oriented_programming"
-                    },
-                    {
-                        "Name": "Functional Programming",
-                        "Url": "http://en.wikipedia.org/wiki/Functional_programming"
-                    },
-                    {
-                        "Name": "AOP",
-                        "Url": "http://en.wikipedia.org/wiki/Aspect-oriented_programming"
-                    },
-                    {
-                        "Name": "Advanced SQL query tuning and execution plan analysis"
-                    }
-                ]
-            },
-            {
-                "Name": "Design Patterns Leveraged",
-                "Children": [
-                    {
-                        "Name": "Cache-aside",
-                        "Url": "https://msdn.microsoft.com/en-us/library/dn589799.aspx"
-                    },
-                    {
-                        "Name": "Compensating Transaction",
-                        "Url": "https://msdn.microsoft.com/en-us/library/dn589804.aspx"
-                    },
-                    {
-                        "Name": "CQRS",
-                        "Url": "https://msdn.microsoft.com/en-us/library/dn568103.aspx"
-                    },
-                    {
-                        "Name": "External Configuration Store",
-                        "Url": "https://msdn.microsoft.com/en-us/library/dn589803.aspx"
-                    },
-                    {
-                        "Name": "Federated Identity",
-                        "Url": "https://msdn.microsoft.com/en-us/library/dn589790.aspx"
-                    },
-                    {
-                        "Name": "Gatekeeper",
-                        "Url": "https://msdn.microsoft.com/en-us/library/dn589793.aspx"
-                    },
-                    {
-                        "Name": "Queueing",
-                        "Url": "https://msdn.microsoft.com/en-us/library/dn589783.aspx"
-                    },
-                    {
-                        "Name": "Sharding",
-                        "Url": "https://msdn.microsoft.com/en-us/library/dn589797.aspx"
-                    },
-                    {
-                        "Name": "Adapter"
-                    },
-                    {
-                        "Name": "Bridge"
-                    },
-                    {
-                        "Name": "Command"
-                    },
-                    {
-                        "Name": "Double-checked locking"
-                    },
-                    {
-                        "Name": "Facade"
-                    },
-                    {
-                        "Name": "Lazy Initialization"
-                    },
-                    {
-                        "Name": "Observer"
-                    },
-                    {
-                        "Name": "Repository"
-                    },
-                    {
-                        "Name": "Singleton"
-                    },
-                    {
-                        "Name": "Strategy"
-                    },
-                    {
-                        "Name": "Prototype"
-                    },
-                    {
-                        "Name": "Unit of Work"
-                    }
-                ]
-            }
-        ],
         "Technologies": [
             {
-                "Name": "C# 1.1 - 8.0",
-                "Url": "http://msdn.microsoft.com/en-us/vstudio/hh341490.aspx",
+                "Name": "Cloud",
                 "Children": [
                     {
-                        "Name": "WCF",
-                        "Url": "http://msdn.microsoft.com/en-us/library/ms731082.aspx"
+                        "Name": "Amazon Web Services",
+                        "Url": "https://aws.amazon.com/"
                     },
                     {
-                        "Name": "ASP.NET MVC 2 - 5",
-                        "Url": "http://www.asp.net/mvc"
-                    },
-                    {
-                        "Name": "Azure Functions",
-                        "Url": "https://azure.microsoft.com/en-us/services/functions"
-                    },
-                    {
-                        "Name": ".NET Core 1.0 - 3.0 (preview)",
-                        "Url": "https://dotnet.microsoft.com/download"
-                    },
-                    {
-                        "Name": ".NET Standard 2.0",
-                        "Url": "https://docs.microsoft.com/en-us/dotnet/standard/net-standard"
-                    },
-                    {
-                        "Name": "LINQ",
-                        "Url": "http://msdn.microsoft.com/en-us/library/bb397926.aspx"
+                        "Name": "Microsoft Azure",
+                        "Url": "https://azure.microsoft.com/en-us/"
                     }
                 ]
             },
             {
-                "Name": "Distributed Computing and Messaging",
+                "Name": "Infrastructure as Code (IaC)",
                 "Children": [
                     {
-                        "Name": "Kubernetes (vanilla k8s, Azure AKS, AWS EKS, MiniKube, OpenShift, MiniShift)",
+                        "Name": "Terraform",
+                        "Url": "https://www.terraform.io/"
+                    },
+                    {
+                        "Name": "CloudFormation",
+                        "Url": "https://aws.amazon.com/cloudformation/"
+                    },
+                    {
+                        "Name": "Puppet",
+                        "Url": "https://puppet.com/"
+                    }
+                ]
+            },
+            {
+                "Name": "Distributed Computing",
+                "Children": [
+                    {
+                        "Name": "Kubernetes (EKS, AKS, vanilla)",
                         "Url": "https://kubernetes.io"
                     },
                     {
@@ -160,60 +55,30 @@
                     {
                         "Name": "NServiceBus 4-5",
                         "Url": "http://particular.net/nservicebus"
-                    },
-                    {
-                        "Name": "MSMQ",
-                        "Url": "https://en.wikipedia.org/wiki/Microsoft_Message_Queuing"
-                    },
-                    {
-                        "Name": "ActiveMQ",
-                        "Url": "https://en.wikipedia.org/wiki/Apache_ActiveMQ"
-                    },
-                    {
-                        "Name": "Azure Service Bus",
-                        "Url": "https://azure.microsoft.com/en-us/services/service-bus/"
-                    },
-                    {
-                        "Name": "Heroku",
-                        "Url": "https://www.heroku.com/"
                     }
                 ]
             },
             {
-                "Name": "Databases",
+                "Name": "Languages",
                 "Children": [
                     {
-                        "Name": "SQL Server 7.0 - 2016",
-                        "Url": "http://www.microsoft.com/sql"
+                        "Name": "C# 1.1 - 9.0",
+                        "Url": "http://msdn.microsoft.com/en-us/library/ms731082.aspx"
                     },
                     {
-                        "Name": "RavenDB (NoSQL)",
-                        "Url": "http://ravendb.net"
+                        "Name": "Bash"
                     },
                     {
-                        "Name": "Oracle 11g, 12c",
-                        "Url": "http://www.oracle.com/us/products/database/overview/index.html"
-                    }
-                ]
-            },
-            {
-                "Name": "JavaScript",
-                "Children": [
-                    {
-                        "Name": "jQuery 1.2 - 1.8.x",
-                        "Url": "http://jquery.com/"
+                        "Name": "JavaScript"
                     },
                     {
-                        "Name": "AngularJS",
-                        "Url": "https://angularjs.org/"
+                        "Name": "PowerShell"
                     },
                     {
-                        "Name": "handlebars.js",
-                        "Url": "http://handlebarsjs.com"
+                        "Name": "Python"
                     },
                     {
-                        "Name": "mustache.js",
-                        "Url": "https://github.com/janl/mustache.js"
+                        "Name": "T-SQL"
                     }
                 ]
             },
@@ -221,32 +86,36 @@
                 "Name": "Misc",
                 "Children": [
                     {
-                        "Name": "IoC (Unity, Ninject, Castle Windsor, hand-rolled, etc.)"
+                        "Name": "Linux (Ubuntu, Debian, CentOS, Amazon Linux, Kali)"
                     },
                     {
-                        "Name": "TeamCity 6.0 - 7.0",
-                        "Url": "http://www.jetbrains.com/teamcity"
+                        "Name": "Gitlab CI/CD",
+                        "Url": "https://docs.gitlab.com/ee/ci/"
                     },
                     {
-                        "Name": "PowerShell 2.0 - 5.0",
-                        "Url": "http://technet.microsoft.com/en-us/scriptcenter/powershell.aspx"
+                        "Name": "Docker Swarm",
+                        "Url": "https://docs.docker.com/engine/swarm/"
                     },
                     {
-                        "Name": "TDD (MSTest, NUnit, xUnit)"
+                        "Name": "Azure Functions",
+                        "Url": "https://azure.microsoft.com/en-us/services/functions"
                     },
                     {
-                        "Name": "BDD (Gherkin, Behave)"
+                        "Name": "AWS Lambda",
+                        "Url": "https://aws.amazon.com/lambda/"
                     },
                     {
-                        "Name": "Mocking frameworks (Moq, FakeItEasy)"
+                        "Name": "GitHub Actions",
+                        "Url": "https://github.com/features/actions"
                     },
                     {
-                        "Name": "Version control (Git, SVN, SourceSafe)"
+                        "Name": "WCF",
+                        "Url": "http://msdn.microsoft.com/en-us/library/ms731082.aspx"
                     }
                 ]
             }
         ],
-        "SoftwareDevelopment": [
+        "Methods": [
             {
                 "Name": "Software Architecture Design",
                 "Children": [
@@ -263,7 +132,7 @@
                         "Url": "http://www.idesign.net/Training/Project-Design-Master-Class"
                     },
                     {
-                        "Name": "Distributed systems architecture (as well as PaaS and SaaS)"
+                        "Name": "Distributed system architecture"
                     },
                     {
                         "Name": "Cloud, on-prem and hybrid hosting models"
@@ -272,20 +141,20 @@
                         "Name": "Technical and business analysis"
                     },
                     {
-                        "Name": "Maintain focus on total cost of ownership"
+                        "Name": "Focus on total cost of ownership"
                     },
                     {
-                        "Name": "Mentoring"
+                        "Name": "Mentorship"
                     }
                 ]
             },
             {
                 "Name": "Training",
                 "Children": [
-					{
-						"Name": "IDesign Architect's Master Class (Juval Lowy)",
-						"Url": "http://www.idesign.net/Training/Architect-Master-Class"
-					},
+                    {
+                        "Name": "IDesign Architect's Master Class (Juval Lowy)",
+                        "Url": "http://www.idesign.net/Training/Architect-Master-Class"
+                    },
                     {
                         "Name": "IDesign Project Design Master Class (Juval Lowy)",
                         "Url": "http://www.idesign.net/Training/Project-Design-Master-Class"
@@ -312,19 +181,94 @@
     },
     "WorkExperience": [
         {
+            "CompanyName": "Kroll Bond Rating Agency",
+            "StartDate": "2019-11-06T00:00:00",
+            "Title": "Sr. Staff Software Engineer",
+            "Address": "Fully Remote",
+            "Description": [
+                {
+                    "Text": "Responsible for offering guidance as well as solutions to cross-cutting concerns to the many engineering teams we supported."
+                },
+                {
+                    "Text": "That guidance came in many forms. All the way from helping teams troubleshoot \"why does my script have a failing exit code when nothing seems wrong?\" to helping them get their minds around the main concepts and getting started working with Gitlab automation, Terraform, Docker, etc. Several times, that guidance was an intense multi-week engagement to understand their problems, what changes over time and together, help them come up with a viable software architecture."
+                },
+                {
+                    "Text": "Inherited several Docker Swarms that were manually created. Stabilized clusters, switched-over to IaC and automated cycling nodes."
+                },
+                {
+                    "Text": "Implemented and automated dozens of other Terraform projects, including the following: managing AWS account creation and governance of over 50 accounts (automated with the exception of 1 well-documented UI interaction), managing access to AWS accounts using SSO through Azure AD, creation of VPCs for each AWS Account and attaching them to Transit Gateways for cross-account communication, creation of both Azure AKS and AWS EKS Kubernetes clusters with managed ingress, provisioning of Fargate profiles and namespaces in EKS, managing RBAC access to both AWS and Azure, provisioning AWS Cloud9 environments and access on demand for interviews, shipping of Azure App Gateway logs to Datadog, managing Tagging policies in Azure, custom Datadog metrics and monitors that triggered Opsgenie alerts, many simple example repos demonstrating solutions for one technique or problem, managed reusable Gitlab templates that work similarly to GitHub Actions for Terraform security scanning, etc."
+                },
+                {
+                    "Text": "We were also responsible for a fleet of Ubuntu and Centos Linux pet servers that we inherited and over time, eliminated, consolidated, or improved IaC and CaC on what remained."
+                }
+            ],
+            "LanguageConcentration": [
+                {
+                    "Name": "HCL",
+                    "Weight": 0.5
+                },
+                {
+                    "Name": "Bash",
+                    "Weight": 0.2
+                },
+                {
+                    "Name": "C#",
+                    "Weight": 0.1
+                },
+                {
+                    "Name": "JavaScript",
+                    "Weight": 0.1
+                },
+                {
+                    "Name": "Python",
+                    "Weight": 0.05
+                },
+                {
+                    "Name": "PowerShell",
+                    "Weight": 0.05
+                }
+            ]
+        },
+        {
             "CompanyName": "Change Healthcare",
             "StartDate": "2016-06-13T00:00:00",
+            "EndDate": "2019-10-18T00:00:00",
             "Title": "Architect",
             "Address": "King of Prussia, PA",
-            "Description": "Continuation of work started in the course of duties as an Apprenda consultant. Primary responsibility was as internal expert consultant for cloud-enabling existing enterprise products. Delivering DevOps tooling and a provider-based programming model to abstract the platform (essential to supporting existing on-prem customers). Provide individual product teams architectural and technical guidance for PaaS and SaaS-enablment. Additional work: Apigee proxy development, Docker on Apprenda, Kubernetes-related technologies.",
+            "Description": [
+                {
+                    "Text": "Continuation of work started in the course of duties as an Apprenda consultant. Primary responsibility was as internal expert consultant for cloud-enabling existing enterprise products. Delivering DevOps tooling and a provider-based programming model to abstract the platform (essential to supporting existing on-prem customers). Provide individual product teams architectural and technical guidance for PaaS and SaaS-enablment. Additional work: Apigee proxy development, Docker on Apprenda, Kubernetes-related technologies."
+                }
+            ],
             "LanguageConcentration": [
-                { "Name": "C#", "Weight": 0.3 },
-                { "Name": "PowerShell", "Weight": 0.2 },
-                { "Name": "T-SQL", "Weight": 0.2 },
-                { "Name": "Bash", "Weight": 0.1 },
-                { "Name": "JavaScript", "Weight": 0.1 },
-                { "Name": "Python", "Weight": 0.05 },
-                { "Name": "Java", "Weight": 0.05 }
+                {
+                    "Name": "C#",
+                    "Weight": 0.3
+                },
+                {
+                    "Name": "PowerShell",
+                    "Weight": 0.2
+                },
+                {
+                    "Name": "T-SQL",
+                    "Weight": 0.2
+                },
+                {
+                    "Name": "Bash",
+                    "Weight": 0.1
+                },
+                {
+                    "Name": "JavaScript",
+                    "Weight": 0.1
+                },
+                {
+                    "Name": "Python",
+                    "Weight": 0.05
+                },
+                {
+                    "Name": "Java",
+                    "Weight": 0.05
+                }
             ]
         },
         {
@@ -333,12 +277,28 @@
             "EndDate": "2016-06-10T00:00:00",
             "Title": "Solutions Architect",
             "Address": "Souderton, PA",
-            "Description": "Primarily responsible for overseeing multiple development teams, delivering both designs and hands-on solutions for cross-cutting concerns, reducing the cost and time required to prepare and maintain studies for the company's flagship clinical trial management system. Partner with product owners by analyzing business problems, providing viable options and estimations, and facilitate aligning them with the study-level business unit. Collaborate with a small team of fellow architects to ensure consistent guidance and a clear vision for technical solutions. Provide technical leadership and mentoring to development team leads and their subordinates.",
+            "Description": [
+                {
+                    "Text": "Primarily responsible for overseeing multiple development teams, delivering both designs and hands-on solutions for cross-cutting concerns, reducing the cost and time required to prepare and maintain studies for the company's flagship clinical trial management system. Partner with product owners by analyzing business problems, providing viable options and estimations, and facilitate aligning them with the study-level business unit. Collaborate with a small team of fellow architects to ensure consistent guidance and a clear vision for technical solutions. Provide technical leadership and mentoring to development team leads and their subordinates."
+                }
+            ],
             "LanguageConcentration": [
-                { "Name": "NServiceBus", "Weight": 0.5 },
-                { "Name": "C#", "Weight": 0.4 },
-                { "Name": "T-SQL", "Weight": 0.05 },
-                { "Name": "PowerShell", "Weight": 0.05 }
+                {
+                    "Name": "NServiceBus",
+                    "Weight": 0.5
+                },
+                {
+                    "Name": "C#",
+                    "Weight": 0.4
+                },
+                {
+                    "Name": "T-SQL",
+                    "Weight": 0.05
+                },
+                {
+                    "Name": "PowerShell",
+                    "Weight": 0.05
+                }
             ]
         },
         {
@@ -347,13 +307,32 @@
             "EndDate": "2015-08-01T00:00:00",
             "Title": "Solutions Architect, Client Services",
             "Address": "Troy, NY and King of Prussia, PA",
-            "Description": "Recommend and design enterprise client solutions for cloud-suitability with consideration for a customer's unique policy, process and technical requirements. Diagnose, troubleshoot and resolve customer issues relating to developer operations, cloud infrastructure and hosted applications. Factor existing applications for SaaS-enablement and distributed hosting on the Apprenda PaaS platform. Develop POCs, lead group training for diverse audiences, and extensively develop and create custom Apprenda platform extensions for cross-app communication and automation.",
+            "Description": [
+                {
+                    "Text": "Recommend and design enterprise client solutions for cloud-suitability with consideration for a customer's unique policy, process and technical requirements. Diagnose, troubleshoot and resolve customer issues relating to developer operations, cloud infrastructure and hosted applications. Factor existing applications for SaaS-enablement and distributed hosting on the Apprenda PaaS platform. Develop POCs, lead group training for diverse audiences, and extensively develop and create custom Apprenda platform extensions for cross-app communication and automation."
+                }
+            ],
             "LanguageConcentration": [
-                { "Name": "WCF", "Weight": 0.50 },
-                { "Name": "C#", "Weight": 0.25 },
-                { "Name": "T-SQL", "Weight": 0.1 },
-                { "Name": "PowerShell", "Weight": 0.1 },
-                { "Name": "PL-SQL", "Weight": 0.05 }
+                {
+                    "Name": "WCF",
+                    "Weight": 0.50
+                },
+                {
+                    "Name": "C#",
+                    "Weight": 0.25
+                },
+                {
+                    "Name": "T-SQL",
+                    "Weight": 0.1
+                },
+                {
+                    "Name": "PowerShell",
+                    "Weight": 0.1
+                },
+                {
+                    "Name": "PL-SQL",
+                    "Weight": 0.05
+                }
             ]
         },
         {
@@ -362,10 +341,20 @@
             "EndDate": "2013-11-01T00:00:00",
             "Title": "Sr. Software Engineer",
             "Address": "King of Prussia, PA",
-            "Description": "Short-term contract to lead migration effort of legacy Access implementation to .NET. Established new platform and standards with architect. Analysis of business needs and current implementation.",
+            "Description": [
+                {
+                    "Text": "Short-term contract to lead migration effort of legacy Access implementation to .NET. Established new platform and standards with architect. Analysis of business needs and current implementation."
+                }
+            ],
             "LanguageConcentration": [
-                { "Name": "C#", "Weight": 0.65 },
-                { "Name": "SQL", "Weight": 0.35 }
+                {
+                    "Name": "C#",
+                    "Weight": 0.65
+                },
+                {
+                    "Name": "SQL",
+                    "Weight": 0.35
+                }
             ]
         },
         {
@@ -374,11 +363,24 @@
             "EndDate": "2013-07-01T00:00:00",
             "Title": "Lead Software Developer",
             "Address": "Malvern, PA",
-            "Description": "Short-term contract to deliver work orders for federal regulation compliance. In addition, responsible for training and providing examples to development team with modern principles and techniques of software development.",
+            "Description": [
+                {
+                    "Text": "Short-term contract to deliver work orders for federal regulation compliance. In addition, responsible for training and providing examples to development team with modern principles and techniques of software development."
+                }
+            ],
             "LanguageConcentration": [
-                { "Name": "C#", "Weight": 0.85 },
-                { "Name": "JavaScript", "Weight": 0.1 },
-                { "Name": "SQL", "Weight": 0.05 }
+                {
+                    "Name": "C#",
+                    "Weight": 0.85
+                },
+                {
+                    "Name": "JavaScript",
+                    "Weight": 0.1
+                },
+                {
+                    "Name": "SQL",
+                    "Weight": 0.05
+                }
             ]
         },
         {
@@ -387,11 +389,24 @@
             "EndDate": "2013-03-01T00:00:00",
             "Title": "Architect, Sr. Software Engineer",
             "Address": "King of Prussia, PA",
-            "Description": "Rearchitected core application leveraging IoC to break apart a knot of circular dependencies. Lead shaping and implementation of backend design to the core application's more-UX focused reboot as a RESTful, testable API. Acted as a leading contributor to a rule-based dynamic ad content service. Received the peer nominated, management approved Roller (employee) of the year award in 2011.",
+            "Description": [
+                {
+                    "Text": "Rearchitected core application leveraging IoC to break apart a knot of circular dependencies. Lead shaping and implementation of backend design to the core application's more-UX focused reboot as a RESTful, testable API. Acted as a leading contributor to a rule-based dynamic ad content service. Received the peer nominated, management approved Roller (employee) of the year award in 2011."
+                }
+            ],
             "LanguageConcentration": [
-                { "Name": "C#", "Weight": 0.7 },
-                { "Name": "SQL", "Weight": 0.25 },
-                { "Name": "JavaScript", "Weight": 0.05 }
+                {
+                    "Name": "C#",
+                    "Weight": 0.7
+                },
+                {
+                    "Name": "SQL",
+                    "Weight": 0.25
+                },
+                {
+                    "Name": "JavaScript",
+                    "Weight": 0.05
+                }
             ]
         },
         {
@@ -400,13 +415,30 @@
             "EndDate": "2010-06-01T00:00:00",
             "Title": "Sr. Developer",
             "Address": "Conshohocken, PA",
-            "Description": "Responsible for designing and replacing legacy vacation/sick accrual and tracking system. The majority of development was done in C# leveraging LINQ, ASP.NET and jQuery driven front end and T-SQL. XSLT, SSIS, SSRS, VB6, and VB.NET 1.1, and LDAP were also used to a lesser extent.",
+            "Description": [
+                {
+                    "Text": "Responsible for designing and replacing legacy vacation/sick accrual and tracking system. The majority of development was done in C# leveraging LINQ, ASP.NET and jQuery driven front end and T-SQL. XSLT, SSIS, SSRS, VB6, and VB.NET 1.1, and LDAP were also used to a lesser extent."
+                }
+            ],
             "LanguageConcentration": [
-                { "Name": "SQL", "Weight": 0.65 },
-                { "Name": "C#", "Weight": 0.3 },
-                { "Name": "VB6", "Weight": 0.03 },
-                { "Name": "VB.NET", "Weight": 0.02 }
-            ]
+                {
+                    "Name": "SQL",
+                    "Weight": 0.65
+                },
+                {
+                    "Name": "C#",
+                    "Weight": 0.3
+                },
+                {
+                    "Name": "VB6",
+                    "Weight": 0.03
+                },
+                {
+                    "Name": "VB.NET",
+                    "Weight": 0.02
+                }
+            ],
+            "IsArchived": true
         },
         {
             "CompanyName": "MedRisk, Inc.",
@@ -414,13 +446,30 @@
             "EndDate": "2008-03-01T00:00:00",
             "Title": "Sr. Developer",
             "Address": "King of Prussia, PA",
-            "Description": "Programming focus was OO and DB design and development. Programming predominantly done in C#, T-SQL, VB6 and Access VBA. Projects include creation of COM Objects/DLLs, web services, automation, stored procedures, query optimization, automated email and attachment capture, and creation of rules based routing engines. In addition to programming: project design, mentoring, requirement gathering from all levels within the organization and technical writing.",
+            "Description": [
+                {
+                    "Text": "Programming focus was OO and DB design and development. Programming predominantly done in C#, T-SQL, VB6 and Access VBA. Projects include creation of COM Objects/DLLs, web services, automation, stored procedures, query optimization, automated email and attachment capture, and creation of rules based routing engines. In addition to programming: project design, mentoring, requirement gathering from all levels within the organization and technical writing."
+                }
+            ],
             "LanguageConcentration": [
-                { "Name": "C#", "Weight": 0.60 },
-                { "Name": "SQL", "Weight": 0.30 },
-                { "Name": "VBA", "Weight": 0.07 },
-                { "Name": "VB6", "Weight": 0.03 }
-            ]
+                {
+                    "Name": "C#",
+                    "Weight": 0.60
+                },
+                {
+                    "Name": "SQL",
+                    "Weight": 0.30
+                },
+                {
+                    "Name": "VBA",
+                    "Weight": 0.07
+                },
+                {
+                    "Name": "VB6",
+                    "Weight": 0.03
+                }
+            ],
+            "IsArchived": true
         },
         {
             "CompanyName": "Automated Financial Solutions",
@@ -428,13 +477,30 @@
             "EndDate": "2006-10-01T00:00:00",
             "Title": "Programmer Analyst",
             "Address": "Exton, PA",
-            "Description": "Programming focus was on VB6, DCOM, T-SQL, and hand-rolled AJAX for loan origination front end that interfaced with mainframes. Projects included: creation and maintenance of COM Objects/DLLs, VBA scripting engine, designed database archival process with on-demand retrieval.",
+            "Description": [
+                {
+                    "Text": "Programming focus was on VB6, DCOM, T-SQL, and hand-rolled AJAX for loan origination front end that interfaced with mainframes. Projects included: creation and maintenance of COM Objects/DLLs, VBA scripting engine, designed database archival process with on-demand retrieval."
+                }
+            ],
             "LanguageConcentration": [
-                { "Name": "VB6", "Weight": 0.8 },
-                { "Name": "SQL", "Weight": 0.1 },
-                { "Name": "XML", "Weight": 0.05 },
-                { "Name": "VBScript", "Weight": 0.05 }
-            ]
+                {
+                    "Name": "VB6",
+                    "Weight": 0.8
+                },
+                {
+                    "Name": "SQL",
+                    "Weight": 0.1
+                },
+                {
+                    "Name": "XML",
+                    "Weight": 0.05
+                },
+                {
+                    "Name": "VBScript",
+                    "Weight": 0.05
+                }
+            ],
+            "IsArchived": true
         },
         {
             "CompanyName": "MedRisk, Inc.",
@@ -442,12 +508,26 @@
             "EndDate": "2005-12-01T00:00:00",
             "Title": "Sr. Developer",
             "Address": "King of Prussia, PA",
-            "Description": "[See description above]",
+            "Description": [
+                {
+                    "Text": "[See description above]"
+                }
+            ],
             "LanguageConcentration": [
-                { "Name": "VBA", "Weight": 0.5 },
-                { "Name": "SQL", "Weight": 0.45 },
-                { "Name": "VB6", "Weight": 0.05 }
-            ]
+                {
+                    "Name": "VBA",
+                    "Weight": 0.5
+                },
+                {
+                    "Name": "SQL",
+                    "Weight": 0.45
+                },
+                {
+                    "Name": "VB6",
+                    "Weight": 0.05
+                }
+            ],
+            "IsArchived": true
         },
         {
             "CompanyName": "Elecor Communications",
@@ -455,7 +535,12 @@
             "EndDate": "2001-02-01T00:00:00",
             "Title": "Network Administrator",
             "Address": "Butler, NJ",
-            "Description": "As sole member of the technical staff, developed and maintained Classic ASP web site for a digital dictation and document transfer service. Experience in ASP, VBScript, and ActiveX components."
+            "Description": [
+                {
+                    "Text": "As sole member of the technical staff, developed and maintained Classic ASP web site for a digital dictation and document transfer service. Experience in ASP, VBScript, and ActiveX components."
+                }
+            ],
+            "IsArchived": true
         },
         {
             "CompanyName": "Lion Technology",
@@ -463,7 +548,11 @@
             "EndDate": "2000-04-01T00:00:00",
             "Title": "Computer Service Technician",
             "Address": "Lafayette, NJ",
-            "Description": "Programming experience in Perl, Visual Basic, and HTML.",
+            "Description": [
+                {
+                    "Text": "Programming experience in Perl, Visual Basic, and HTML."
+                }
+            ],
             "IsArchived": true
         }
     ],
