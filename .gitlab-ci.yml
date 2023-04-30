@@ -1,3 +1,9 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"             # scheduled pipelines to auto-renew certs
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"  # merged result pipelines
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH       # push after a merge
+
 stages:
   - destroy
   - plan
@@ -6,7 +12,6 @@ stages:
 variables:
   # Terraform azurerm provider hint (az CLI needs to be installed if all 4 ARM_ env variables aren't set)
   ARM_SUBSCRIPTION_ID: $AZURE_SUBSCRIPTION_PRO
-
   # Terraform variable values
   TF_VAR_azure_client_id: $ARM_CLIENT_ID
   TF_VAR_azure_client_secret: $ARM_CLIENT_SECRET
@@ -48,5 +53,9 @@ plan:
 deploy:
   extends: .terraform
   stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+      when: manual
+    - when: on_success
   script:
     - terraform -chdir="$TF_DIR" apply planfile
