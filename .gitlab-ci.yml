@@ -49,6 +49,7 @@ plan:
   artifacts:
     paths:
       - $TF_DIR/planfile
+      - $TF_DIR/**/package.zip
 
 deploy:
   extends: .terraform
