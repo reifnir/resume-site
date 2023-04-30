@@ -7,6 +7,7 @@ locals {
 
 # Magic up the static site...
 module "resume_andreasen_dev" {
+  # source                   = "../../terraform-azurerm-static-site/"
   source                   = "reifnir/static-site/azurerm"
   name                     = "andreasen-dev-resume"
   static_content_directory = "${path.root}/../content"
@@ -25,6 +26,7 @@ module "resume_andreasen_dev" {
 }
 
 module "resume_reifnir_com" {
+  # source                   = "../../terraform-azurerm-static-site/"
   source                   = "reifnir/static-site/azurerm"
   name                     = "reifnir-com-resume"
   static_content_directory = "${path.root}/../content"
