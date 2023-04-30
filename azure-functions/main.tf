@@ -1,23 +1,3 @@
-terraform {
-  backend "azurerm" {
-    # Relies on environment variables for configuration
-    resource_group_name  = "rg-common-storage"
-    storage_account_name = "sareifnircommonstorage"
-    container_name       = "terraform-state"
-    key                  = "resume-site.tfstate"
-  }
-  required_version = ">= 1.2"
-  required_providers {
-    acme = {
-      source = "vancluever/acme"
-    }
-  }
-}
-
-provider "azurerm" {
-  features {}
-}
-
 locals {
   tags = {
     "Application" = "Hopefully, the cheapest, easiest hosting I've done so far"
@@ -27,6 +7,7 @@ locals {
 
 # Magic up the static site...
 module "resume_andreasen_dev" {
+  # source                   = "../../terraform-azurerm-static-site/"
   source                   = "reifnir/static-site/azurerm"
   name                     = "andreasen-dev-resume"
   static_content_directory = "${path.root}/../content"
@@ -45,6 +26,7 @@ module "resume_andreasen_dev" {
 }
 
 module "resume_reifnir_com" {
+  # source                   = "../../terraform-azurerm-static-site/"
   source                   = "reifnir/static-site/azurerm"
   name                     = "reifnir-com-resume"
   static_content_directory = "${path.root}/../content"

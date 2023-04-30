@@ -1,12 +1,17 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"             # scheduled pipelines to auto-renew certs
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"  # merged result pipelines
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH       # push after a merge
+
 stages:
-- destroy
-- plan
-- deploy
+  - destroy
+  - plan
+  - deploy
 
 variables:
   # Terraform azurerm provider hint (az CLI needs to be installed if all 4 ARM_ env variables aren't set)
   ARM_SUBSCRIPTION_ID: $AZURE_SUBSCRIPTION_PRO
-
   # Terraform variable values
   TF_VAR_azure_client_id: $ARM_CLIENT_ID
   TF_VAR_azure_client_secret: $ARM_CLIENT_SECRET
@@ -14,6 +19,7 @@ variables:
   TF_VAR_azure_dns_zone_id: $AZURE_DNS_ZONE_ID_ANDREASEN_DEV
   TF_VAR_old_azure_dns_zone_id: $AZURE_DNS_ZONE_ID_REIFNIR_COM
   TF_VAR_lets_encrypt_contact_email: $GITLAB_USER_EMAIL
+  TF_VAR_gitlab_token: $GITLAB_AUTOMATION_TOKEN
 
 .terraform:
   resource_group: az-fn
@@ -23,28 +29,34 @@ variables:
   variables:
     TF_DIR: $CI_PROJECT_DIR/azure-functions
   before_script:
-  - terraform --version
-  - terraform -chdir="$TF_DIR" init
-  - terraform -chdir="$TF_DIR" validate
+    - echo $CI_PIPELINE_SOURCE
+    - terraform --version
+    - terraform -chdir="$TF_DIR" init
+    - terraform -chdir="$TF_DIR" validate
 
 destroy:
   extends: .terraform
   stage: destroy
   when: manual
   script:
-  - terraform -chdir="$TF_DIR" destroy -auto-approve
+    - terraform -chdir="$TF_DIR" destroy -auto-approve
 
 plan:
   extends: .terraform
   stage: plan
   script:
-  - terraform -chdir="$TF_DIR" plan -out planfile
+    - terraform -chdir="$TF_DIR" plan -out planfile
   artifacts:
     paths:
-    - $TF_DIR/planfile
+      - $TF_DIR/planfile
+      - $TF_DIR/**/package.zip
 
 deploy:
   extends: .terraform
   stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+      when: manual
+    - when: on_success
   script:
-  - terraform -chdir="$TF_DIR" apply planfile
+    - terraform -chdir="$TF_DIR" apply planfile
