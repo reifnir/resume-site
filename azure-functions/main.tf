@@ -14,10 +14,6 @@ terraform {
   }
 }
 
-provider "azurerm" {
-  features {}
-}
-
 locals {
   tags = {
     "Application" = "Hopefully, the cheapest, easiest hosting I've done so far"
