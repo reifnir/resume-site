@@ -29,3 +29,8 @@ variable "lets_encrypt_contact_email" {
   description = "Who should be emailed when the cert is close to expiring?"
   type        = string
 }
+
+variable "gitlab_token" {
+  description = "Token with permissions to make changes in Gitlab."
+  type        = string
+}

@@ -14,6 +14,7 @@ variables:
   TF_VAR_azure_dns_zone_id: $AZURE_DNS_ZONE_ID_ANDREASEN_DEV
   TF_VAR_old_azure_dns_zone_id: $AZURE_DNS_ZONE_ID_REIFNIR_COM
   TF_VAR_lets_encrypt_contact_email: $GITLAB_USER_EMAIL
+  TF_VAR_gitlab_token: $GITLAB_AUTOMATION_TOKEN
 
 .terraform:
   resource_group: az-fn
