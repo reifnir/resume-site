@@ -3,5 +3,5 @@ provider "azurerm" {
 }
 
 provider "gitlab" {
-  gitlab_token = var.gitlab_token
+  token = var.gitlab_token
 }
