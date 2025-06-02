@@ -7,6 +7,6 @@ data "gitlab_project" "resume_site" {
 resource "gitlab_pipeline_schedule" "renew" {
   project     = data.gitlab_project.resume_site.id
   description = "Automatically renew Let's Encrypt certs"
-  ref         = "main"
+  ref         = "refs/heads/main"
   cron        = "0 16 1 * *" # first of each month at 4pm
 }
